@@ -1,24 +1,18 @@
-// audit logger stub. Today: console only. Tomorrow: insert into public.audit_logs via Supabase RPC.
+// audit logger stub — Phase 1 scope only.
+// Tomorrow: insert into public.audit_logs via Supabase RPC. Today: dev console.
 
 export type AuditAction =
   | "auth.login" | "auth.logout" | "auth.mfa.enroll" | "auth.mfa.fail"
-  | "punch.clock_in" | "punch.clock_out" | "punch.break_start" | "punch.break_end" | "punch.correction"
-  | "shift.create" | "shift.update" | "shift.swap.request" | "shift.swap.approve"
-  | "payroll.calculate" | "payroll.lock" | "payroll.export.csv" | "payroll.export.pdf"
-  | "my_number.decrypt" | "audit.view"
-  | "data.export" | "data.import"
-  | "config.change";
+  | "punch.clock_in" | "punch.clock_out" | "punch.break_start" | "punch.break_end"
+  | "shift.preference.submit" | "shift.swap.request"
+  | "data.export";
 
 export type AuditEntry = {
   action: AuditAction;
   actorId?: string;
-  targetTable?: string;
-  targetId?: string;
   reason?: string;
-  ip?: string;
-  ua?: string;
-  at?: string;
   meta?: Record<string, unknown>;
+  at?: string;
 };
 
 export async function audit(entry: AuditEntry): Promise<void> {

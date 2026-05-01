@@ -21,10 +21,28 @@ export const toneTokens: Record<
   info: { bg: "bg-info", soft: "bg-info-soft", text: "text-info", ring: "ring-info/20", iconBg: "bg-info-soft text-info", gradFrom: "from-info/15 to-info/0" },
 };
 
-export const unitDot: Record<"コールセンター" | "通販" | "賃貸" | "THE PARK" | "その他", string> = {
-  "コールセンター": "bg-primary-500",
-  "通販": "bg-info",
-  "賃貸": "bg-warning",
-  "THE PARK": "bg-success",
+// CSV M06 business_units.type enum
+export type BusinessUnitCode = "callcenter" | "ec" | "realestate" | "foodservice";
+
+export const unitLabel: Record<BusinessUnitCode, string> = {
+  callcenter: "コールセンター",
+  ec: "通販",
+  realestate: "賃貸",
+  foodservice: "THE PARK",
+};
+
+export const unitDotByCode: Record<BusinessUnitCode, string> = {
+  callcenter: "bg-primary-500",
+  ec: "bg-info",
+  realestate: "bg-warning",
+  foodservice: "bg-success",
+};
+
+// Backward-compat: dot color keyed by display label.
+export const unitDot: Record<string, string> = {
+  "コールセンター": unitDotByCode.callcenter,
+  "通販": unitDotByCode.ec,
+  "賃貸": unitDotByCode.realestate,
+  "THE PARK": unitDotByCode.foodservice,
   "その他": "bg-ink-400",
 };
